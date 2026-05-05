@@ -34,16 +34,16 @@ def get_presets():
         [None, "wB", None, None, None, "wP", None, None],  # 2
         [None, "wK", None, None, None, None, "wR", None],  # 1
         ],
-        "Simple Trade": [
-            [None]*8,
-            [None]*8,
-            [None]*8,
-            [None,None,"bQ",None,None,None,None,None],
-            [None,None,"wQ",None,None,None,None,None],
-            [None]*8,
-            [None]*8,
-            [None]*8,
-        ]
+        "Custom Position": [
+        ["bQ", None, "bR", None, None, None, None, "bK"],  # 8
+        [None, None, None, None, None, None, "bP", "bP"],  # 7
+        [None]*8,                                          # 6
+        [None, None, None, "wQ", None, None, "wN", None],  # 5
+        [None]*8,                                          # 4
+        [None]*8,                                          # 3
+        [None]*8,                                          # 2
+        [None, "wK", None, None, None, None, None, None],  # 1
+       ]
     }
 
 

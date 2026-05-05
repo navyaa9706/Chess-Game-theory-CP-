@@ -10,6 +10,8 @@ def analyse_position_minimax(ui_board, turn):
     global nodes
     nodes = 0
 
+    
+
     fen = board_to_fen(ui_board, turn)
     board = chess.Board(fen)
 

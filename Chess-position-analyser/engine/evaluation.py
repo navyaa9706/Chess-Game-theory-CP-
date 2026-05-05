@@ -70,7 +70,7 @@ def evaluate_piece_activity(board):
         score += activity_score if color == chess.WHITE else -activity_score
     return score
 
-def evaluate_board(board):
+'''def evaluate_board(board):
     values = {"P":1,"N":3,"B":3,"R":5,"Q":9,"K":100}
     score = 0
 
@@ -81,4 +81,4 @@ def evaluate_board(board):
         else:
             score -= val
 
-    return score
+    return score'''
