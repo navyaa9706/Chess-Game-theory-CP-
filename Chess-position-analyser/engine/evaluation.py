@@ -5,6 +5,17 @@ def evaluate_board(board):
     values = {"P":1, "N":3, "B":3.25, "R":5, "Q":9, "K":0}    #material values
     score = 0
 
+    #terminal states..
+
+    if board.is_checkmate():
+        if board.turn == chess.WHITE:
+            return -9999   # white to move and mated → terrible for white
+        else:
+            return 9999    # black to move and mated → great for white
+
+    if board.is_stalemate() or board.is_insufficient_material():
+        return 0
+    
     for square, piece in board.piece_map().items():
         val = values[piece.symbol().upper()]
         score += val if piece.color == chess.WHITE else -val

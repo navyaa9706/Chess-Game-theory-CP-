@@ -22,12 +22,12 @@ pygame.display.set_caption("Chess Position Analyzer")
 
 PIECE_IMAGES = load_images()
 
-# ===== PRESETS =====
+# getting preset positions
 PRESETS = get_presets()
 selected_preset = None
 dropdown_open = False
 
-# ===== GAME STATE =====
+# game state
 board = [[None] * COLS for _ in range(ROWS)]
 
 dragging_piece = None
@@ -37,7 +37,7 @@ turn           = "w"
 analysis_result = None
 eval_score = 0
 
-# ===== PIECE LIMITS =====
+#piece limts
 piece_limits = {
     "wK": 1, "wQ": 1, "wR": 2, "wB": 2, "wN": 2, "wP": 8,
     "bK": 1, "bQ": 1, "bR": 2, "bB": 2, "bN": 2, "bP": 8,
@@ -45,7 +45,6 @@ piece_limits = {
 piece_count = {k: 0 for k in piece_limits}
 palette     = []
 
-# ===== UI =====
 title_font = pygame.font.SysFont("Georgia", 24, bold=True)
 clock      = pygame.time.Clock()
 
@@ -56,11 +55,11 @@ eval_bar = EvalBar(
     height=BOARD_HEIGHT
 )
 
-# ================= MAIN LOOP =================
+# main game loop
 while True:
     screen.fill(BG_COLOR)
 
-    # ===== TITLE =====
+    # title
     title_surf = title_font.render("Chess Position Analyzer", True, (60, 30, 45))
     screen.blit(title_surf, (BOARD_LEFT_X, 22))
 
@@ -72,11 +71,11 @@ while True:
             pygame.quit()
             sys.exit()
 
-    # ===== BOARD =====
+    # board
     draw_board(screen, BOARD_TOP_Y, BOARD_LEFT_X, SQUARE_SIZE)
     draw_pieces(screen, board, PIECE_IMAGES, BOARD_TOP_Y, BOARD_LEFT_X, SQUARE_SIZE)
 
-    # ===== LEFT PANEL =====
+    # left panel
     white_btn, black_btn, analyse_btn, palette, dropdown_rect, option_rects = draw_left_panel(
         screen,
         PIECE_IMAGES,
@@ -87,7 +86,7 @@ while True:
         dropdown_open
     )
 
-    # ===== RIGHT PANEL =====
+    # right panel (analysis results)
     draw_right_panel(
         screen,
         analysis_result,
@@ -95,10 +94,10 @@ while True:
         SQUARE_SIZE
     )
 
-    # ===== EVAL BAR =====
+    # eval bar
     eval_bar.draw(screen)
 
-    # ===== STATE =====
+    # state
     state = {
         "board":           board,
         "palette":         palette,
@@ -117,7 +116,7 @@ while True:
         "old_r":           old_r,
         "old_c":           old_c,
 
-        # ===== PRESET STATE =====
+        # presets
         "presets": PRESETS,
         "selected_preset": selected_preset,
         "dropdown_open": dropdown_open,
@@ -125,7 +124,7 @@ while True:
         "option_rects": option_rects,
     }
 
-    # ===== INPUT =====
+    # input for setting position
     (
         dragging_piece,
         old_r,
@@ -136,17 +135,17 @@ while True:
         dropdown_open
     ) = handle_input(events, state)
 
-    # ===== PROCESS ANALYSIS RESULT =====
+    # analysis result
     if isinstance(raw_result, dict):
         # pick ONE algo score for eval bar (use alphabeta)
         if "alphabeta" in raw_result:
             eval_score = raw_result["alphabeta"]["score"]
         analysis_result = raw_result
 
-    # ===== UPDATE EVAL BAR =====
+    # update eval bar
     eval_bar.update(eval_score)
 
-    # ===== DRAG GHOST =====
+    # drag ghost
     if dragging_piece and dragging_piece in PIECE_IMAGES:
         mx, my = mouse_pos
         screen.blit(

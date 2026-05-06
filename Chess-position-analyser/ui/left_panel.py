@@ -42,6 +42,30 @@ def draw_left_panel(screen, PIECE_IMAGES, turn, SQUARE_SIZE,
 
     y = panel_y
 
+    # ===== PRESET DROPDOWN (MOVED TO TOP) =====
+    y = draw_section("PRESET", y)
+
+    box_w = 120
+    box_h = 30
+
+    dropdown_rect = pygame.Rect(panel_x, y, box_w, box_h)
+
+    pygame.draw.rect(screen, (240,240,240), dropdown_rect, border_radius=8)
+    pygame.draw.rect(screen, (120,100,110), dropdown_rect, 2, border_radius=8)
+
+    label = selected_preset if selected_preset else "Select"
+    screen.blit(text_font.render(label, True, (0,0,0)),
+                (dropdown_rect.x + 10, dropdown_rect.y + 6))
+
+    pygame.draw.polygon(screen, (0,0,0), [
+        (dropdown_rect.right - 15, dropdown_rect.y + 10),
+        (dropdown_rect.right - 5, dropdown_rect.y + 10),
+        (dropdown_rect.right - 10, dropdown_rect.y + 18)
+    ])
+
+    option_rects = []
+
+    y += box_h + 15
     # ===== WHITE =====
     y = draw_section("WHITE", y)
     white_rects, y = draw_piece_grid(["wK","wQ","wR","wB","wN","wP"], y)
@@ -89,37 +113,14 @@ def draw_left_panel(screen, PIECE_IMAGES, turn, SQUARE_SIZE,
     screen.blit(text_font.render("Analyse", True, (255,255,255)),
                 (analyse_btn.x+28, analyse_btn.y+12))
 
-    y += 60
-
-    # ===== PRESET DROPDOWN =====
-    y = draw_section("PRESET", y)
-
-    box_w = 120
-    box_h = 30
-
-    dropdown_rect = pygame.Rect(panel_x, y, box_w, box_h)
-
-    pygame.draw.rect(screen, (240,240,240), dropdown_rect, border_radius=8)
-    pygame.draw.rect(screen, (120,100,110), dropdown_rect, 2, border_radius=8)
-
-    label = selected_preset if selected_preset else "Select"
-    screen.blit(text_font.render(label, True, (0,0,0)),
-                (dropdown_rect.x + 10, dropdown_rect.y + 6))
-
-    pygame.draw.polygon(screen, (0,0,0), [
-        (dropdown_rect.right - 15, dropdown_rect.y + 10),
-        (dropdown_rect.right - 5, dropdown_rect.y + 10),
-        (dropdown_rect.right - 10, dropdown_rect.y + 18)
-    ])
-
-    option_rects = []
+    palette = white_rects + black_rects
 
     if dropdown_open:
         for i, key in enumerate(presets.keys()):
             rect = pygame.Rect(panel_x,
-                               y + (i + 1) * box_h,
-                               box_w,
-                               box_h)
+                            dropdown_rect.y + (i + 1) * box_h,
+                            box_w,
+                            box_h)
 
             pygame.draw.rect(screen, (255,255,255), rect, border_radius=6)
             pygame.draw.rect(screen, (120,100,110), rect, 1, border_radius=6)
@@ -129,8 +130,5 @@ def draw_left_panel(screen, PIECE_IMAGES, turn, SQUARE_SIZE,
 
             option_rects.append((key, rect))
 
-    y += box_h + 10
-
-    palette = white_rects + black_rects
-
+    
     return white_btn, black_btn, analyse_btn, palette, dropdown_rect, option_rects

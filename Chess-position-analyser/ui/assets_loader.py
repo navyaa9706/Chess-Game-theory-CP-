@@ -24,9 +24,29 @@ def load_images():
 
 def get_presets():
     return {
-       "Mate in 1": [
+        "Starting Position": [
+        ["bR", "bN", "bB", "bQ", "bK", "bB", "bN", "bR"],  # 8
+        ["bP"]*8,                                          # 7
+        [None]*8,                                          # 6
+        [None]*8,                                          # 5
+        [None]*8,                                          # 4
+        [None]*8,                                          # 3
+        ["wP"]*8,                                          # 2
+        ["wR", "wN", "wB", "wQ", "wK", "wB", "wN", "wR"],  # 1
+        ],
+        "Clear board":[
+            [None]*8,
+            [None]*8,
+            [None]*8,
+            [None]*8,
+            [None]*8,
+            [None]*8,
+            [None]*8,
+            [None]*8,
+        ],
+        "Mate in 2": [
         ["bR", None, None, None, None, "bR", "bK", None],  # 8
-        ["bQ", None, None, None, None, "bP", None, "bP"],  # 7
+        ["bQ", None, None, None, None, "bP", "bP", "bP"],  # 7
         [None]*8,                                          # 6
         [None]*8,                                          # 5
         [None]*8,                                          # 4
