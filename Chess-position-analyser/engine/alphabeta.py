@@ -7,6 +7,7 @@ import time
 DEPTH = 3
 nodes = 0
 
+
 def analyse_position_alphabeta(ui_board, turn):
     global nodes
     nodes = 0
@@ -14,12 +15,21 @@ def analyse_position_alphabeta(ui_board, turn):
     fen = board_to_fen(ui_board, turn)
     board = chess.Board(fen)
 
+    # terminal check needed here
+    if board.is_game_over():
+        print("\nALPHA-BETA")
+        print("Game Over:", board.result())
+
+        return None, 0, nodes, 0
+
     best_move = None
     best_score = float("-inf") if turn == "w" else float("inf")
 
     start = time.time()
 
-    for move in board.legal_moves:
+    moves = list(board.legal_moves)
+
+    for move in moves:
         board.push(move)
 
         score = alphabeta(
@@ -56,17 +66,29 @@ def alphabeta(board, depth, alpha, beta, maximizing):
     global nodes
     nodes += 1
 
+    # TERMINAL / LEAF CHECK
     if depth == 0 or board.is_game_over():
         return evaluate_board(board)
 
     moves = list(board.legal_moves)
+
+    # Optional move ordering
+    # moves = order_moves(board, moves)
 
     if maximizing:
         max_eval = float("-inf")
 
         for move in moves:
             board.push(move)
-            eval = alphabeta(board, depth - 1, alpha, beta, False)
+
+            eval = alphabeta(
+                board,
+                depth - 1,
+                alpha,
+                beta,
+                False
+            )
+
             board.pop()
 
             max_eval = max(max_eval, eval)
@@ -82,7 +104,15 @@ def alphabeta(board, depth, alpha, beta, maximizing):
 
         for move in moves:
             board.push(move)
-            eval = alphabeta(board, depth - 1, alpha, beta, True)
+
+            eval = alphabeta(
+                board,
+                depth - 1,
+                alpha,
+                beta,
+                True
+            )
+
             board.pop()
 
             min_eval = min(min_eval, eval)

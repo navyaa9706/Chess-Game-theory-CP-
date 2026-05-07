@@ -23,7 +23,7 @@ import pygame
 
 # Window — extra width for the larger panel
 WIDTH  = 1200
-HEIGHT = 780
+HEIGHT = 750
 
 # Board layout
 ROWS = 8

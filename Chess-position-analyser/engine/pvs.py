@@ -14,6 +14,19 @@ def analyse_position_pvs(ui_board, turn):
     fen = board_to_fen(ui_board, turn)
     board = chess.Board(fen)
 
+    # TERMINAL POSITION CHECK
+    # Handles:
+    # - checkmate
+    # - stalemate
+    # - insufficient material
+    # - repetition
+    # - 75-move rule
+    if board.is_game_over():
+        print("\nPVS")
+        print("Game Over:", board.result())
+
+        return None, 0, nodes, 0
+
     best_move = None
     best_score = float("-inf")
 
@@ -22,7 +35,12 @@ def analyse_position_pvs(ui_board, turn):
     for move in board.legal_moves:
         board.push(move)
 
-        score = -pvs(board, DEPTH - 1, float("-inf"), float("inf"))
+        score = -pvs(
+            board,
+            DEPTH - 1,
+            float("-inf"),
+            float("inf")
+        )
 
         board.pop()
 
@@ -32,6 +50,12 @@ def analyse_position_pvs(ui_board, turn):
 
     total_time = time.time() - start
 
+    print("\nPVS")
+    print("Best Move:", best_move)
+    print("Score:", best_score)
+    print("Nodes:", nodes)
+    print("Time:", round(total_time, 5), "sec")
+
     return best_move, best_score, nodes, total_time
 
 
@@ -39,6 +63,7 @@ def pvs(board, depth, alpha, beta):
     global nodes
     nodes += 1
 
+    # TERMINAL / LEAF CHECK
     if depth == 0 or board.is_game_over():
         return evaluate_board(board)
 
@@ -48,12 +73,27 @@ def pvs(board, depth, alpha, beta):
         board.push(move)
 
         if first:
-            score = -pvs(board, depth - 1, -beta, -alpha)
+            score = -pvs(
+                board,
+                depth - 1,
+                -beta,
+                -alpha
+            )
         else:
-            score = -pvs(board, depth - 1, -alpha - 1, -alpha)
+            score = -pvs(
+                board,
+                depth - 1,
+                -alpha - 1,
+                -alpha
+            )
 
             if score > alpha:
-                score = -pvs(board, depth - 1, -beta, -alpha)
+                score = -pvs(
+                    board,
+                    depth - 1,
+                    -beta,
+                    -alpha
+                )
 
         board.pop()
 

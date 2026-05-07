@@ -8,10 +8,24 @@ def analyse_position_greedy(ui_board, turn):
     fen = board_to_fen(ui_board, turn)
     board = chess.Board(fen)
 
+    nodes = 0
+
+    # TERMINAL POSITION CHECK
+    # Handles:
+    # - checkmate
+    # - stalemate
+    # - insufficient material
+    # - repetition
+    # - 75-move rule
+    if board.is_game_over():
+        print("\nGREEDY")
+        print("Game Over:", board.result())
+
+        return None, 0, nodes, 0
+
     best_move = None
     best_score = float("-inf") if turn == "w" else float("inf")
 
-    nodes = 0
     start = time.time()
 
     for move in board.legal_moves:

@@ -6,14 +6,26 @@ import chess
 DEPTH = 4
 nodes = 0
 
+
 def analyse_position_minimax(ui_board, turn):
     global nodes
     nodes = 0
 
-    
-
     fen = board_to_fen(ui_board, turn)
     board = chess.Board(fen)
+
+    # TERMINAL POSITION CHECK
+    # Handles:
+    # - checkmate
+    # - stalemate
+    # - insufficient material
+    # - repetition
+    # - 75-move rule
+    if board.is_game_over():
+        print("\nMINIMAX")
+        print("Game Over:", board.result())
+
+        return None, 0, nodes, 0
 
     best_move = None
     best_score = float("-inf") if turn == "w" else float("inf")
@@ -55,6 +67,7 @@ def minimax(board, depth, maximizing):
     global nodes
     nodes += 1
 
+    # TERMINAL / LEAF CHECK
     if depth == 0 or board.is_game_over():
         return evaluate_board(board)
 
@@ -65,7 +78,13 @@ def minimax(board, depth, maximizing):
 
         for move in moves:
             board.push(move)
-            eval = minimax(board, depth - 1, False)
+
+            eval = minimax(
+                board,
+                depth - 1,
+                False
+            )
+
             board.pop()
 
             max_eval = max(max_eval, eval)
@@ -77,7 +96,13 @@ def minimax(board, depth, maximizing):
 
         for move in moves:
             board.push(move)
-            eval = minimax(board, depth - 1, True)
+
+            eval = minimax(
+                board,
+                depth - 1,
+                True
+            )
+
             board.pop()
 
             min_eval = min(min_eval, eval)
